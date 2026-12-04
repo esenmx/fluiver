@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Requires Dart 3.14 (was 3.13) and Flutter 3.50 (was 3.47).
+
 ## 6.1.1 - 2026-11-27
 
 ### Changed
