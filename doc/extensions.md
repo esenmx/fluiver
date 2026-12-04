@@ -6,7 +6,7 @@ Named so it doesn't clash with other packages' `.let`. Bounded to
 `T extends Object` so it doesn't pollute autocomplete on nullables. Use
 `?.into(...)` for null-aware chaining.
 
-```dart
+```dart @example /test/doc/extensions.dart#into
 // Null-aware transform — returns a value, not a side effect
 int? port(Map<String, String> env) => env['PORT']?.into(int.parse);
 
@@ -32,7 +32,7 @@ three.
 
 ## Iterable / Map / Enum gap-fillers
 
-```dart
+```dart @example /test/doc/extensions.dart#collections
 // Enum — non-throwing lookup, no asNameMap() allocation
 Brightness themeFrom(String saved) =>
     Brightness.values.byNameOrNull(saved) ?? .light;
@@ -56,7 +56,7 @@ final windows = [1, 2, 3, 4, 5].slidingWindows(3);
 
 ## DateTime predicates
 
-```dart
+```dart @example /test/doc/extensions.dart#date-time
 final dt = DateTime.now();
 final today = dt.isToday;
 final tomorrow = dt.isTomorrow;
@@ -78,7 +78,7 @@ wall-clock time shifts by an hour across a DST change.
 
 ## TimeOfDay
 
-```dart
+```dart @example /test/doc/extensions.dart#time-of-day
 const nine = TimeOfDay(hour: 9, minute: 0);
 final today = nine.onDate(DateTime.now()); // today 09:00
 final launch = nine.onDate(DateTime(2030, 1, 15)); // any date 09:00
@@ -90,7 +90,7 @@ deterministic in tests. It extends `package:material_ui/material_ui.dart`'s
 
 ## `Future.timeoutOrNull`
 
-```dart
+```dart @example /test/doc/extensions.dart#timeout-or-null
 Future<String> greeting(Future<String> Function() fetchName) async {
   final name = await fetchName().timeoutOrNull(const Duration(seconds: 2));
   if (name == null) {
@@ -106,7 +106,7 @@ result. A negative timeout throws `ArgumentError`.
 
 ## Color — HSL transforms
 
-```dart
+```dart @example /test/doc/extensions.dart#color
 const brand = Color(0xFF6750A4);
 final pressed = brand.darker();
 final hover = brand.lighter();
@@ -125,7 +125,7 @@ want.
 
 ## ScrollController — position + edge animation
 
-```dart
+```dart @example /test/doc/extensions.dart#scroll-controller
 Future<void> showLatest(ScrollController controller) async {
   // atTop / atBottom: true when every attached view is at that edge.
   if (!controller.atBottom) {
@@ -144,7 +144,7 @@ positive.
 
 ## TextEditingController — set text and caret together
 
-```dart
+```dart @example /test/doc/extensions.dart#text-editing-controller
 final controller = TextEditingController()
   ..setTextAndCaret('hello') // caret at end
   ..setTextAndCaret('hello', caret: 0); // caret at start

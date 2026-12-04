@@ -1,0 +1,14 @@
+include: ../../analysis_options.yaml
+
+analyzer:
+  errors:
+    unused_element: ignore
+    unused_field: ignore
+    unused_import: ignore
+    unused_local_variable: ignore
+
+linter:
+  rules:
+    depend_on_referenced_packages: false
+    directives_ordering: false
+    public_member_api_docs: false

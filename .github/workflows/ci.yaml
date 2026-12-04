@@ -67,8 +67,50 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: flutter pub get
-      - name: README and skill snippets compile
-        run: dart run tool/check_snippets.dart --import package:fluiver/fluiver.dart --import package:material_ui/material_ui.dart
+      - name: Markdown Dart blocks come from analyzed code
+        run: |
+          status=0
+          dart run snippets@^0.9.0 validate || status=1
+          # TODO(P3, snippets): drop the guard once dart-lang/tools#2960 ships a strict validate
+          # Guard: every ```dart fence carries @example or follows a <!-- no-compile --> line.
+          # Container prefixes (indent, > quotes, list markers) are stripped; a fence nested in a
+          # longer open fence is content. POSIX awk: runs on BSD awk, mawk and gawk.
+          while IFS= read -r -d '' md; do
+            awk '
+              function strip(s) {
+                sub(/^[[:space:]]+/, "", s)
+                while (s ~ /^>/) sub(/^>[[:space:]]*/, "", s)
+                if (match(s, /^([-*+]|[0-9]+[.)])[[:space:]]+/)) s = substr(s, RLENGTH + 1)
+                sub(/[[:space:]]+$/, "", s)
+                return s
+              }
+              {
+                line = strip($0)
+                if (open != "") {
+                  if (index(line, open) == 1) {
+                    rest = substr(line, length(open) + 1)
+                    while (substr(rest, 1, 1) == substr(open, 1, 1)) rest = substr(rest, 2)
+                    if (rest == "") open = ""
+                  }
+                } else if (match(line, /^(```+|~~~+)/)) {
+                  fence = substr(line, 1, RLENGTH)
+                  info = substr(line, RLENGTH + 1)
+                  if (!(substr(fence, 1, 1) == "`" && index(info, "`"))) {
+                    open = fence
+                    sub(/^[[:space:]]+/, "", info)
+                    split(info, word, /[[:space:]]+/)
+                    if (word[1] == "dart" && !index(info, "@example") && prev != "<!-- no-compile -->") {
+                      printf "::error file=%s,line=%d::```dart fence without @example; generate it from test/doc/ with snippets, or mark it <!-- no-compile -->\n", FILENAME, FNR
+                      bad = 1
+                    }
+                  }
+                }
+                if (line != "") prev = line
+              }
+              END { exit bad }
+            ' "$md" || status=1
+          done < <(git ls-files -z -- '*.md' ':(exclude,glob)**/CHANGELOG.md')
+          exit $status
       - run: flutter analyze --fatal-infos --fatal-warnings
       - run: flutter pub get
         working-directory: example

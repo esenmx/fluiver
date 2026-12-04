@@ -41,7 +41,7 @@ description: SDK gap-fillers via package:fluiver — use instead of hand-rolling
 
 `LocaleListener`, `BrightnessListener` — for providers/services with no `BuildContext` (in widgets use `flutter_hooks`' `useOnPlatformBrightnessChange`; no locale hook exists -> `WidgetsBindingObserver`). Self-register on construction like `AppLifecycleListener`; `dispose()` stops (second `dispose()` throws `StateError`). Seed from platform dispatcher:
 
-```dart
+```dart @example /test/doc/skill.dart#locale-listener
 final locales = ValueNotifier<List<Locale>?>(
   WidgetsBinding.instance.platformDispatcher.locales,
 );

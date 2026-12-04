@@ -17,7 +17,7 @@ instead of quietly clamping.
 flutter pub add fluiver
 ```
 
-```dart
+```dart @example /test/doc/readme_quick_start.dart#quick-start
 import 'package:fluiver/fluiver.dart';
 
 Widget agenda(List<DateTime> meetings) {

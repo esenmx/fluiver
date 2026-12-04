@@ -9,7 +9,7 @@
 repaint boundaries, no scroll semantics, and intrinsics/dry layout actually work
 (a shrink-wrapped `GridView` throws inside `IntrinsicHeight`).
 
-```dart
+```dart @example /test/doc/widgets.dart#grid
 final featured = ListView(
   children: [
     const Text('Featured'),
@@ -37,7 +37,7 @@ overflow and paint the striped indicator.
 Rebuilds every frame, exposes the elapsed running `Duration` (time spent
 disabled excluded; time muted by an ancestor `TickerMode` still counts).
 
-```dart
+```dart @example /test/doc/widgets.dart#ticker-builder
 Widget stopwatch({required bool done}) {
   return TickerBuilder(
     enabled: !done,
@@ -57,7 +57,7 @@ Expand/collapse with a size animation that keeps the growing bottom edge visible
 in the nearest `Scrollable` — an expanding tile near the bottom of a list no
 longer overflows below the fold.
 
-```dart
+```dart @example /test/doc/widgets.dart#scroll-tracking-expandable
 Widget shippingDetails({required bool expanded}) {
   return ScrollTrackingExpandable(
     isExpanded: expanded,
@@ -83,7 +83,7 @@ right on iOS and Android.
 `ViewInsetsPadding` lifts its child above the keyboard and tells everything
 below that it did, so nothing pads twice:
 
-```dart
+```dart @example /test/doc/widgets.dart#bottom-sheet
 Future<void> rename(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
@@ -108,7 +108,7 @@ doesn't resize and has a `bottomNavigationBar`, add `extendBody: true`, or it
 pads the bar height twice. A chat composer goes in the bottom bar slot and rides
 the keyboard, resizing `Scaffold` or not:
 
-```dart
+```dart @example /test/doc/widgets.dart#chat
 Widget chat(Widget messages, Widget composer) {
   return Scaffold(
     body: messages,
@@ -121,7 +121,7 @@ Widget chat(Widget messages, Widget composer) {
 color reaches behind the status bar, the child sits below it, and the status-bar
 icons contrast the color:
 
-```dart
+```dart @example /test/doc/widgets.dart#status-bar-header
 Widget profile(String name) {
   return Scaffold(
     body: Column(
@@ -155,7 +155,7 @@ first sliver of a `CustomScrollView`. For a gradient or an image, use
 exactly as an `AppBar` derives them. `SystemUiOverlayStyle.light` and `.dark`
 also paint the Android navigation bar black.
 
-```dart
+```dart @example /test/doc/widgets.dart#status-bar-icons
 final blackAppBar = AppBar(
   backgroundColor: Colors.black,
   systemOverlayStyle: StatusBarIcons.light,
@@ -173,7 +173,7 @@ Widget hero(ImageProvider image) {
 A colored bottom bar needs no widget: put the color outside the `SafeArea`, so
 it reaches under the home indicator.
 
-```dart
+```dart @example /test/doc/widgets.dart#safe-area
 Widget bottomBar(Widget actions) {
   return ColoredBox(
     color: Colors.indigo,
@@ -191,7 +191,7 @@ waits for pointer up and cancels if the pointer moves past touch slop, is
 cancelled, is held as a long press, or stops a flinging list, while mouse and
 stylus keep Flutter's pointer-down behavior.
 
-```dart
+```dart @example /test/doc/widgets.dart#unfocus
 Widget app(Widget home) {
   return UnfocusOnTapOutside(child: MaterialApp(home: home));
 }

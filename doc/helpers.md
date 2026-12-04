@@ -2,7 +2,7 @@
 
 ## Debounce / Throttle
 
-```dart
+```dart @example /test/doc/helpers.dart#debounce
 // dispose() it with its owner, e.g. in State.dispose.
 final debounce = Debounce(const Duration(milliseconds: 300));
 
@@ -26,7 +26,7 @@ All four are callable, throw `ArgumentError` for a negative duration, expose
 last edit; `cancel()` drops it and keeps the object; `isPending` tells whether
 one is waiting.
 
-```dart
+```dart @example /test/doc/helpers.dart#flush
 final autosave = Debounce(const Duration(seconds: 2));
 
 void closeEditor() {
@@ -42,7 +42,7 @@ A debounce alone doesn't stop a slow old response from replacing a newer one.
 `LatestOnly` delivers only the newest call's result: a superseded call, or one
 still running at `dispose()`, returns `null`.
 
-```dart
+```dart @example /test/doc/helpers.dart#latest-only
 final debounce = Debounce(const Duration(milliseconds: 300));
 final latest = LatestOnly();
 
@@ -64,11 +64,12 @@ closure. Results must be non-nullable, so `null` always means superseded.
 
 ## `LRUCache`
 
-```dart
+```dart @example /test/doc/helpers.dart#lru-cache
 final cache = LRUCache<String, DateTime>(maxEntries: 100);
 
 // Lazy on miss; a hit promotes the entry to most-recently-used.
-DateTime parse(String iso) => cache.putIfAbsent(iso, () => DateTime.parse(iso));
+DateTime parse(String iso) =>
+    cache.putIfAbsent(iso, () => DateTime.parse(iso));
 
 cache['epoch'] = DateTime.utc(1970);
 final hit = cache['epoch']; // promotes to most-recent
@@ -84,7 +85,7 @@ future.
 
 ## `DisposableBag`
 
-```dart
+```dart @example /test/doc/helpers.dart#disposable-bag
 final debounce = Debounce(const Duration(milliseconds: 300));
 final controller = TextEditingController();
 final subscription = Stream<void>.periodic(const Duration(seconds: 1))
@@ -110,7 +111,7 @@ registers itself on construction and stops on `dispose()`. In a widget, use
 ships no locale hook, so mix `WidgetsBindingObserver` into the `State` for
 locales.
 
-```dart
+```dart @example /test/doc/helpers.dart#locale-listener
 final locales = ValueNotifier<List<Locale>?>(
   WidgetsBinding.instance.platformDispatcher.locales,
 );
@@ -126,7 +127,7 @@ return `PlatformDispatcher.instance.locales`. Same shape for
 
 ## Network, hashing, platform, TextField
 
-```dart
+```dart @example /test/doc/helpers.dart#platform
 // Native only (TCP); throws UnsupportedError on web.
 // A negative timeout throws ArgumentError everywhere.
 if (await NetworkProbe.checkConnection()) {
