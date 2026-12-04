@@ -1,13 +1,18 @@
 # Widgets
 
-## `Grid` — non-scrolling grid
+## `Grid` — one render object, no `shrinkWrap`
 
-`GridView`'s layout without its viewport — configured by the same
+`GridView`'s layout as a single `RenderBox` — configured by the same
 `SliverGridDelegate` family, with `Grid.count` / `Grid.extent` mirroring
-`GridView.count` / `GridView.extent` 1:1. The drop-in for
-`GridView(shrinkWrap: true)` inside `ListView` / `SingleChildScrollView`: no
-repaint boundaries, no scroll semantics, and intrinsics/dry layout actually work
-(a shrink-wrapped `GridView` throws inside `IntrinsicHeight`).
+`GridView.count` / `GridView.extent` 1:1. Use it inline in a `ListView`,
+`SingleChildScrollView` or `Column` wherever you would reach for
+`GridView(shrinkWrap: true)` plus `NeverScrollableScrollPhysics`: it lays the
+cells out in one pass and adds one render object and one element around them,
+like a `Column`. The shrink-wrapped `GridView` adds a viewport, a sliver and a
+repaint boundary, keep-alive and semantics wrapper per cell (12 render objects
+plus 2 per cell, 20 elements plus 7 per cell), and can't answer intrinsic
+queries: it throws inside `IntrinsicHeight` in debug and reports 0 in release.
+`Grid` answers intrinsic and dry-layout queries.
 
 ```dart @example /test/doc/widgets.dart#grid
 final featured = ListView(
@@ -23,8 +28,9 @@ final featured = ListView(
 );
 ```
 
-Every constructor also takes `direction:` (the main axis) and `padding:`. Use
-`GridView` when the grid itself scrolls (viewport recycling matters).
+Every constructor also takes `direction:` (the main axis) and `padding:`. `Grid`
+builds every cell, like a `Column`: when the grid itself scrolls, or is long
+enough that building cells lazily matters, use `GridView` or `SliverGrid`.
 
 `Grid.count` and `Grid.extent` throw `ArgumentError` for a count, ratio or
 maximum extent that isn't positive, and for spacing or `mainAxisExtent` that is
@@ -144,8 +150,8 @@ Widget profile(String name) {
 ```
 
 It fills the width its parent allows. It throws `ArgumentError` for a
-translucent color, `StateError` under a `SafeArea`, an `AppBar`, a `ListView`
-or a modal sheet, where it can't reach the status bar, and `FlutterError` in a
+translucent color, `StateError` under a `SafeArea`, an `AppBar`, a `ListView` or
+a modal sheet, where it can't reach the status bar, and `FlutterError` in a
 `Row` without `Expanded`, where it has no width to fill. A `ListView` below it
 in the `Column` still pads for the status bar; with a list, make the header the
 first sliver of a `CustomScrollView`. For a gradient or an image, use
@@ -199,8 +205,8 @@ Widget app(Widget home) {
 
 Switching between text fields, tapping `InputDecoration` icons, selection
 handles, or context menus keeps focus via `TextFieldTapRegion`. Wrap any
-companion button that should keep the keyboard open (such as a chat send
-button) in `TextFieldTapRegion`, or wrap a subtree in
+companion button that should keep the keyboard open (such as a chat send button)
+in `TextFieldTapRegion`, or wrap a subtree in
 `UnfocusOnTapOutside(enabled: false, ...)` to opt back out. For drag-to-dismiss
 in scrollables, pair with `ScrollViewKeyboardDismissBehavior.onDrag` on your
 `ScrollBehavior` or `ListView`.

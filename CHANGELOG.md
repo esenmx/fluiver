@@ -5,13 +5,18 @@
 ### Changed
 
 - Requires Dart 3.14 (was 3.13) and Flutter 3.50 (was 3.47).
+- The README leads with `Grid` as a single render object that replaces an inline
+  `GridView(shrinkWrap: true)`, and names extension members with their type
+  (`Enum.byNameOrNull`, `Iterable.intersperse`). The agent skill triggers on the
+  problems it solves, drops general Flutter inset advice, and names the errors
+  `Grid`, `slidingWindows`, `LRUCache`, `LatestOnly` and `FastHash` throw.
 
 ## 6.1.1 - 2026-11-27
 
 ### Changed
 
-- Shortened the README, moved detailed guides into `doc/`, and added a
-  lossless animated demo (`doc/demo.webp`).
+- Shortened the README, moved detailed guides into `doc/`, and added a lossless
+  animated demo (`doc/demo.webp`).
 
 ## 6.1.0 - 2026-11-27
 

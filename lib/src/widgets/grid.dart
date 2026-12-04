@@ -8,8 +8,8 @@ import 'package:flutter/widgets.dart';
 /// GridView code translates 1:1 — but this is a plain [RenderBox]: it
 /// lays out all children in one O(n) pass, sizes itself to fit, answers
 /// intrinsic and dry-layout queries (a shrink-wrapped [GridView] throws
-/// on intrinsics), and adds no repaint boundaries, scroll semantics, or
-/// keep-alive machinery.
+/// on intrinsics in debug and reports 0 in release), and adds no repaint
+/// boundaries, scroll semantics, or keep-alive machinery.
 ///
 /// Use inside a [ListView] / [SingleChildScrollView] / [Column]; use a
 /// real [GridView] only when the grid itself scrolls.

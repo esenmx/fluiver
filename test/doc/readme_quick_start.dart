@@ -7,8 +7,8 @@ Widget agenda(List<DateTime> meetings) {
   return ListView(
     children: [
       const Text('Meetings'),
-      // GridView.count's layout without its own scrolling:
-      // no shrinkWrap, no NeverScrollableScrollPhysics.
+      // GridView.count's layout as one render object, inline:
+      // no shrinkWrap, no nested viewport.
       Grid.count(
         crossAxisCount: 3,
         children: [
