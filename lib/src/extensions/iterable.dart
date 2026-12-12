@@ -65,7 +65,7 @@ extension IterableSlidingWindows<E> on Iterable<E> {
       }
       buffer.addLast(element);
       if (buffer.length == size) {
-        yield List<E>.unmodifiable(buffer);
+        yield List<E>.unmodifiableOf(buffer);
         if (step >= size) {
           buffer.clear();
           skip = step - size;

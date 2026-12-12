@@ -104,15 +104,16 @@ final class LRUCache<K, V>({
   V? peek(K key) => _nodes[key]?.value;
 
   /// Keys in least- to most-recently-used order, as a snapshot.
-  Iterable<K> get keys => List.unmodifiable(_nodesInOrder().map((n) => n.key));
+  Iterable<K> get keys =>
+      List.unmodifiableOf(_nodesInOrder().map((n) => n.key));
 
   /// Values in least- to most-recently-used order, as a snapshot.
   Iterable<V> get values =>
-      List.unmodifiable(_nodesInOrder().map((n) => n.value));
+      List.unmodifiableOf(_nodesInOrder().map((n) => n.value));
 
   /// Entries in least- to most-recently-used order, as a snapshot.
   Iterable<MapEntry<K, V>> get entries =>
-      List.unmodifiable(_nodesInOrder().map((n) => MapEntry(n.key, n.value)));
+      List.unmodifiableOf(_nodesInOrder().map((n) => MapEntry(n.key, n.value)));
 
   Iterable<_LRUNode<K, V>> _nodesInOrder() sync* {
     for (var node = _leastRecent; node != null; node = node.moreRecent) {
