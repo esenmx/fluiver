@@ -145,18 +145,19 @@ final class DisposableBag {
 
 /// Exception thrown when one or more disposers throw during
 /// [DisposableBag.dispose].
-final class DisposableBagException implements Exception {
+final class DisposableBagException(
+  List<Object> errors, {
+  List<StackTrace> stackTraces = const [],
+}) implements Exception {
   /// Creates a [DisposableBagException] with unmodifiable [errors] and
   /// [stackTraces] lists.
-  new(List<Object> errors, {List<StackTrace> stackTraces = const []})
-    : errors = .unmodifiableOf(errors),
-      stackTraces = .unmodifiableOf(stackTraces);
+  this;
 
   /// The errors thrown by individual disposers.
-  final List<Object> errors;
+  final List<Object> errors = .unmodifiableOf(errors);
 
   /// Stack traces of [errors], index-aligned; empty when not captured.
-  final List<StackTrace> stackTraces;
+  final List<StackTrace> stackTraces = .unmodifiableOf(stackTraces);
 
   @override
   String toString() {

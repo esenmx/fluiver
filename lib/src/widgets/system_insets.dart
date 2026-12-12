@@ -203,8 +203,8 @@ class const _FillWidth({required super.child})
   RenderObject createRenderObject(BuildContext context) => _RenderFillWidth();
 }
 
-class _RenderFillWidth extends RenderConstrainedBox {
-  new() : super(additionalConstraints: const .tightFor(width: .infinity));
+class _RenderFillWidth() extends RenderConstrainedBox {
+  this : super(additionalConstraints: const .tightFor(width: .infinity));
 
   void _checkBoundedWidth(BoxConstraints constraints) {
     if (constraints.hasBoundedWidth) return;

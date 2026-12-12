@@ -9,3 +9,4 @@ linter:
     # Maintainer convention: fire-and-forget is a bare drop; never unawaited().
     unawaited_futures: false
     discarded_futures: false
+    use_declaring_parameters: true

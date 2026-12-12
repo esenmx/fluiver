@@ -38,9 +38,7 @@ Rect _rectOf(WidgetTester tester, int i) {
 
 /// Bare [SliverGridDelegate] — neither built-in subclass — so the
 /// intrinsic path has no `crossAxisCount` to read and must fall back.
-class _RegularTileDelegate extends SliverGridDelegate {
-  const new();
-
+class const _RegularTileDelegate() extends SliverGridDelegate {
   @override
   SliverGridLayout getLayout(SliverConstraints constraints) {
     return const SliverGridRegularTileLayout(
