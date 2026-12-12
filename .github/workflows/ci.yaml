@@ -111,6 +111,23 @@ jobs:
             ' "$md" || status=1
           done < <(git ls-files -z -- '*.md' ':(exclude,glob)**/CHANGELOG.md')
           exit $status
+      - name: Agent skills meet the spec and ship in the package
+        run: |
+          dirs=()
+          for dir in skills packages/*/skills; do
+            if [ -d "$dir" ]; then dirs+=(--skills-directory "$dir"); fi
+          done
+          if [ ${#dirs[@]} -eq 0 ]; then
+            echo "::error::no skills/ directory at the root or in packages/*/"
+            exit 1
+          fi
+          # Links stay inside the skill: `dart run skills get` installs the skill folder alone.
+          # --ignore-config: these flags are the whole configuration (a malformed skills_lint.yaml is
+          # silently ignored upstream, google/skills_lint.dart#256).
+          dart run skills_lint@^0.5.5 "${dirs[@]}" --ignore-config \
+            --published-skill-name --pub-archive-includes-skill \
+            --check-relative-paths --check-relative-paths-within-skill=true \
+            --disallowed-field --frontmatter-inline-comment
       - run: flutter analyze --fatal-infos --fatal-warnings
       - run: flutter pub get
         working-directory: example
