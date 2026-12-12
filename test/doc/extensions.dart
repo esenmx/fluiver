@@ -60,15 +60,6 @@ void dateTime() {
   final ageIn2030 = birthday.age(at: DateTime(2030));
 
   final midnight = dt.dateOnly; // keeps UTC, unlike DateUtils.dateOnly
-  final nineToday = const TimeOfDay(hour: 9, minute: 0).onDate(dt);
-  // #endregion
-}
-
-void timeOfDay() {
-  // #region time-of-day
-  const nine = TimeOfDay(hour: 9, minute: 0);
-  final today = nine.onDate(DateTime.now()); // today 09:00
-  final launch = nine.onDate(DateTime(2030, 1, 15)); // any date 09:00
   // #endregion
 }
 

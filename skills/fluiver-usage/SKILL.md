@@ -49,7 +49,6 @@ final listener = LocaleListener((next) => locales.value = next);
 ## Extensions
 
 - **DateTime**: getters `isToday`, `isTomorrow`, `isYesterday`, `inThisYear`, `dateOnly` (midnight, keeps UTC unlike `DateUtils.dateOnly`); `isWithinFromNow(Duration)` (negative -> `ArgumentError`); `age({at})` (full years from stored calendar fields, no TZ conversion; `at` defaults to local now; `.toLocal()` UTC-stored local dates first). No arithmetic helpers: calendar days via `d.copyWith(day: d.day + n)` (keeps UTC), not `add(Duration(days: n))` (n x 24h, hour shifts across DST); `copyWith(month: m + 1)` overflows (Jan 31 -> Mar 3).
-- **TimeOfDay**: `tod.onDate(date)` -> `DateTime` on that day (`TimeOfDay` from `package:material_ui/material_ui.dart`). Pass the day explicitly for deterministic tests.
 - **Enum**: `with EnumIndexComparable<MyEnum>` adds `<`/`<=`/`>`/`>=`/`compareTo` by index. `MyEnum.values.byNameOrNull(name)` -> nullable for untrusted input (SDK `byName` throws; no `asNameMap()` allocation); chain `?? .fallback`.
 - **Iterable**: `intersperse((i) => sep)` (`i` = separator index, 0 between the first two; `collection` has none); `slidingWindows(size, {step})` (Kotlin `windowed`; **drops a partial trailing window**; `collection.slices` is non-overlapping); `size`/`step` < 1 -> `RangeError`.
 - **Map**: `where((k, v) => ...)` -> `Map`; `whereKeyType<T>()`, `whereValueType<T>()` (narrowed static type); `entryOf(key)` -> `MapEntry?`, null **only when absent** (present-with-null != missing).

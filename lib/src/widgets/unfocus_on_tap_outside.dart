@@ -1,6 +1,3 @@
-/// @docImport 'package:material_ui/material_ui.dart';
-library;
-
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -10,7 +7,7 @@ import 'package:flutter/widgets.dart';
 /// Unfocuses the active text field on outside touch taps without interfering
 /// with scrolling, dragging, or gesture disambiguation.
 ///
-/// Place it around the app (e.g. wrapping [MaterialApp] or `CupertinoApp`) to
+/// Place it around the app (e.g. wrapping `MaterialApp` or `CupertinoApp`) to
 /// cover every route, dialog and modal sheet, or around a single screen or
 /// form. Set [enabled] to `false` on a nested [UnfocusOnTapOutside] to opt a
 /// subtree back out to Flutter's default [EditableText] behavior.
@@ -31,11 +28,11 @@ import 'package:flutter/widgets.dart';
 /// * **Mouse, stylus and other pointers**: delegates to Flutter's default
 ///   [EditableTextTapOutsideIntent] action (unfocuses on pointer down).
 /// * **Companion controls**: switching between text fields, tapping
-///   [InputDecoration] icons, selection handles, context menus, or
-///   [Autocomplete] options stays focused via [TextFieldTapRegion]. Wrap any
+///   `InputDecoration` icons, selection handles, context menus, or
+///   `Autocomplete` options stays focused via [TextFieldTapRegion]. Wrap any
 ///   external control that should keep the keyboard open (such as a chat send
 ///   button) in [TextFieldTapRegion].
-/// * **Per-field override**: any [EditableText], [TextField], or
+/// * **Per-field override**: any [EditableText], `TextField`, or
 ///   `CupertinoTextField` that provides its own `onTapOutside` or
 ///   `onTapUpOutside` takes precedence.
 class const UnfocusOnTapOutside({

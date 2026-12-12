@@ -62,7 +62,7 @@ is long enough that building cells lazily matters, use `GridView` or
 | Area | Highlights |
 | --- | --- |
 | [Widgets](doc/widgets.md) | `Grid` (one render object, no `shrinkWrap`), `TickerBuilder`, `ScrollTrackingExpandable`, `ViewInsetsPadding`, `StatusBarHeader`, `StatusBarIcons`, `UnfocusOnTapOutside` |
-| [Extensions](doc/extensions.md) | `Object.into`, `Enum.byNameOrNull`, `Map.where`/`Map.entryOf`, `Iterable.intersperse`/`Iterable.slidingWindows`, `DateTime.isToday`/`DateTime.age`, `TimeOfDay.onDate`, `Future.timeoutOrNull`, `Color.darker`/`Color.contrastText`, `ScrollController.atBottom`, `TextEditingController.setTextAndCaret` |
+| [Extensions](doc/extensions.md) | `Object.into`, `Enum.byNameOrNull`, `Map.where`/`Map.entryOf`, `Iterable.intersperse`/`Iterable.slidingWindows`, `DateTime.isToday`/`DateTime.age`, `Future.timeoutOrNull`, `Color.darker`/`Color.contrastText`, `ScrollController.atBottom`, `TextEditingController.setTextAndCaret` |
 | [Helpers](doc/helpers.md) | `Debounce`, `ThrottleFirst`/`ThrottleLast`/`ThrottleLatest`, `LatestOnly`, `LRUCache`, `DisposableBag`, `LocaleListener`/`BrightnessListener`, `NetworkProbe`, `FastHash`, `platformDispatch`, `TextFieldBuilders` |
 
 ## Guides
@@ -71,8 +71,8 @@ is long enough that building cells lazily matters, use `GridView` or
   `ScrollTrackingExpandable`, keyboard and status-bar insets, and
   `UnfocusOnTapOutside`.
 - [Extensions](doc/extensions.md) — `Object.into`, iterable/map/enum
-  gap-fillers, `DateTime` & `TimeOfDay`, `Future.timeoutOrNull`, `Color`
-  transforms, `ScrollController`, and `TextEditingController`.
+  gap-fillers, `DateTime`, `Future.timeoutOrNull`, `Color` transforms,
+  `ScrollController`, and `TextEditingController`.
 - [Helpers](doc/helpers.md) — `Debounce`/`Throttle*`, `LatestOnly`, `LRUCache`,
   `DisposableBag`, device listeners, and network/hashing/platform utilities.
 

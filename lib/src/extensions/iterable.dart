@@ -1,5 +1,4 @@
 /// @docImport 'package:flutter/widgets.dart';
-/// @docImport 'package:material_ui/material_ui.dart';
 library;
 
 import 'dart:collection';
@@ -7,7 +6,7 @@ import 'dart:collection';
 /// Separating [Iterable] elements.
 extension IterableSeparator<E> on Iterable<E> {
   /// Yields each element of this iterable with the result of [separator]
-  /// between each pair. More versatile than [ListTile.divideTiles] — works
+  /// between each pair. More versatile than `ListTile.divideTiles` — works
   /// anywhere ([Flex], [Scrollable], `InlineSpan`, …).
   ///
   /// ```dart

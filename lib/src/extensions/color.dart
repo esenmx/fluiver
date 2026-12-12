@@ -1,4 +1,4 @@
-/// @docImport 'package:material_ui/material_ui.dart';
+/// @docImport 'package:flutter/painting.dart';
 library;
 
 import 'dart:math' as math;
@@ -38,7 +38,7 @@ extension ColorTransform on Color {
   Color lighter([double amount = .1]) =>
       _withLightnessShift(_checkAmount(amount));
 
-  /// [Colors.black] or [Colors.white], whichever has the higher WCAG contrast
+  /// `Colors.black` or `Colors.white`, whichever has the higher WCAG contrast
   /// ratio against this color.
   ///
   /// Use as a foreground text color over an arbitrary background:

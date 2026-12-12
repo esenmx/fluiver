@@ -12,7 +12,6 @@ export 'src/extensions/map.dart';
 export 'src/extensions/object.dart';
 export 'src/extensions/scroll_controller.dart';
 export 'src/extensions/text_editing_controller.dart';
-export 'src/extensions/time_of_day.dart';
 export 'src/helpers/disposable_bag.dart';
 export 'src/helpers/fast_hash.dart';
 export 'src/helpers/listener.dart';

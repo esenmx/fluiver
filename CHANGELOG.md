@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Breaking
+
+- Removed `TimeOfDay.onDate`, and fluiver no longer depends on `material_ui`.
+  Migrate `time.onDate(date)` to
+  `DateTime(date.year, date.month, date.day, time.hour, time.minute)`, or
+  `DateTime.utc(...)` with the same arguments when `date` is UTC, which is what
+  `onDate` did. An app that imports `package:material_ui` and got it only
+  through fluiver adds it to its own `pubspec.yaml`
+  (`flutter pub add material_ui`).
+
 ## 6.1.2 - 2026-12-05
 
 ### Changed

@@ -1,6 +1,3 @@
-/// @docImport 'package:material_ui/material_ui.dart';
-library;
-
 import 'dart:math' as math;
 
 import 'package:fluiver/src/extensions/color.dart';
@@ -15,8 +12,8 @@ import 'package:flutter/widgets.dart';
 /// yet: modal bottom sheet content, the body of a
 /// `Scaffold(resizeToAvoidBottomInset: false)` without a bottom bar or with
 /// `extendBody: true`, or an input bar in `Scaffold.bottomNavigationBar`. Where
-/// an ancestor already lifted its content (a resizing [Scaffold] body, a
-/// [Dialog], another [ViewInsetsPadding]) it pads nothing, so a reusable form
+/// an ancestor already lifted its content (a resizing `Scaffold` body, a
+/// `Dialog`, another [ViewInsetsPadding]) it pads nothing, so a reusable form
 /// is safe in a sheet, a page or a dialog.
 ///
 /// ```dart
@@ -39,11 +36,11 @@ import 'package:flutter/widgets.dart';
 ///   overflows (reported in debug only).
 /// * `SafeArea(maintainBottomViewPadding: true)` belongs inside it; outside, it
 ///   leaves a gap the height of the home indicator.
-/// * In [Scaffold.bottomSheet] of a resizing [Scaffold] it pads twice: that
+/// * In `Scaffold.bottomSheet` of a resizing `Scaffold` it pads twice: that
 ///   slot is already lifted above the keyboard but still reports it.
-/// * In a non-resizing [Scaffold] body above a `bottomNavigationBar` it pads
+/// * In a non-resizing `Scaffold` body above a `bottomNavigationBar` it pads
 ///   the bar height twice: add `extendBody: true` (with a [SafeArea] inside
-///   it) or let the [Scaffold] resize.
+///   it) or let the `Scaffold` resize.
 ///
 /// Throws [StateError] when it builds without a [MediaQuery] ancestor.
 class const ViewInsetsPadding({
@@ -119,7 +116,7 @@ abstract final class StatusBarIcons {
 /// [color].
 ///
 /// Place it where it reaches the status bar: first in the [Column] of a
-/// [Scaffold] body without `appBar`, or as the first sliver through
+/// `Scaffold` body without `appBar`, or as the first sliver through
 /// [SliverToBoxAdapter]. It fills the width its parent allows, [child]
 /// included; side cutouts pad [child] while [color] fills them.
 ///
@@ -135,20 +132,20 @@ abstract final class StatusBarIcons {
 ///
 /// The icons follow [ColorTransform.contrastText]: light over a color that
 /// white text contrasts best, dark otherwise. A mid-tone such as
-/// `Colors.blue` gets dark icons where an [AppBar] of that color gets light
+/// `Colors.blue` gets dark icons where an `AppBar` of that color gets light
 /// ones. For a gradient, image or blur, compose an [AnnotatedRegion] of
 /// [StatusBarIcons], a [DecoratedBox] and `SafeArea(bottom: false)`.
 ///
 /// Traps it can't detect: placed below other content, it neither paints behind
 /// the status bar nor sets its icons; in a parent narrower than the screen, it
 /// can miss the screen center where the icons are read; wrapped around a
-/// [Scaffold] that has an [AppBar], it pushes the AppBar below the status bar
+/// `Scaffold` that has an `AppBar`, it pushes the AppBar below the status bar
 /// and the header's icons win.
 ///
 /// Throws [ArgumentError] when [color] isn't opaque or has a channel outside
 /// `[0, 1]`, [StateError] without a [MediaQuery] ancestor or when the status
 /// bar is shown but an ancestor already consumed its inset (a [SafeArea], an
-/// [AppBar], a [ListView]'s automatic padding, a modal bottom sheet route),
+/// `AppBar`, a [ListView]'s automatic padding, a modal bottom sheet route),
 /// and [FlutterError] under an unbounded width (a [Row] without [Expanded], a
 /// horizontal scroll view). All happen when it builds or lays out, because the
 /// constructor is `const`.

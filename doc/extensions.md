@@ -69,24 +69,11 @@ final age = birthday.age(); // full years as of now
 final ageIn2030 = birthday.age(at: DateTime(2030));
 
 final midnight = dt.dateOnly; // keeps UTC, unlike DateUtils.dateOnly
-final nineToday = const TimeOfDay(hour: 9, minute: 0).onDate(dt);
 ```
 
 Arithmetic stays on stdlib. `dt.copyWith(day: dt.day + 7)` moves seven calendar
 days and keeps UTC; `dt.add(const Duration(days: 7))` adds 168 hours, so the
 wall-clock time shifts by an hour across a DST change.
-
-## TimeOfDay
-
-```dart @example /test/doc/extensions.dart#time-of-day
-const nine = TimeOfDay(hour: 9, minute: 0);
-final today = nine.onDate(DateTime.now()); // today 09:00
-final launch = nine.onDate(DateTime(2030, 1, 15)); // any date 09:00
-```
-
-`onDate(date)` takes the calendar day explicitly — no hidden `DateTime.now()`,
-deterministic in tests. It extends `package:material_ui/material_ui.dart`'s
-`TimeOfDay`.
 
 ## `Future.timeoutOrNull`
 
